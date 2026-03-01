@@ -1,0 +1,61 @@
+﻿@model AssetManagementERP.Models.Department
+
+@{
+        ViewData["Title"] = "Edit Department";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-2">
+    <div>
+        <h1 class="h3 mb-1 text-gray-800 font-weight-bold">Edit Department</h1>
+        <p class="text-muted small mb-0">Update department information and budget allocation.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary shadow-sm font-weight-bold">
+        <i class="fas fa-arrow-left fa-sm mr-2"></i> Back to List
+    </a>
+</div>
+
+<div class="card shadow-sm mb-4" style="border-radius: 12px; border: none; overflow: hidden;">
+    <div class="card-header py-3 bg-white" style="border-bottom: 2px solid var(--brand-navy);">
+        <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);">
+            <i class="fas fa-building mr-2 text-muted"></i> Department Details
+        </h6>
+    </div>
+
+    <div class="card-body p-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            
+            <input type="hidden" asp-for="DeptID" />
+
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="form-group mb-4">
+                        <label asp-for="DeptName" class="font-weight-bold text-gray-700">Department Name <span class="text-danger">*</span></label>
+                        <input asp-for="DeptName" class="form-control form-control-lg" placeholder="e.g., Accounting Department" />
+                        <span asp-validation-for="DeptName" class="text-danger small d-block mt-1"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="BudgetCode" class="font-weight-bold text-gray-700">Budget Code <span class="text-danger">*</span></label>
+                        <input asp-for="BudgetCode" class="form-control form-control-lg" placeholder="e.g., AD-2026" />
+                        <span asp-validation-for="BudgetCode" class="text-danger small d-block mt-1"></span>
+                        <small class="text-muted d-block mt-2">Unique identifier for budget allocation and tracking</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+                <a asp-action="Index" class="btn btn-outline-secondary mr-2 font-weight-bold px-4">
+                    <i class="fas fa-times mr-2"></i> Cancel
+                </a>
+                <button type="submit" class="btn text-white shadow-sm font-weight-bold px-4" style="background-color: var(--brand-teal);">
+                    <i class="fas fa-save mr-2"></i> Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,86 @@
+﻿@model AssetManagementERP.Models.Employee
+
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-2">
+    <div>
+        <h1 class="h3 mb-1 text-gray-800 font-weight-bold">Update Employee</h1>
+        <p class="text-muted small mb-0">Modify personnel details and assignments.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary shadow-sm font-weight-bold">
+        <i class="fas fa-arrow-left fa-sm mr-2"></i> Back to Directory
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-4" style="border-radius: 12px; border: none;">
+            <div class="card-header py-3 bg-white" style="border-bottom: 2px solid var(--brand-navy);">
+                <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);">Personnel Details</h6>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <input type="hidden" asp-for="EmpID" />
+                    <input type="hidden" asp-for="IsArchived" />
+
+                    <div class="row">
+                        <div class="col-md-4 form-group mb-4">
+                            <label asp-for="EmpNumber" class="font-weight-bold text-gray-700">Employee ID # <span class="text-danger">*</span></label>
+                            <input asp-for="EmpNumber" class="form-control" required />
+                            <span asp-validation-for="EmpNumber" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 form-group mb-4">
+                            <label asp-for="FirstName" class="font-weight-bold text-gray-700">First Name <span class="text-danger">*</span></label>
+                            <input asp-for="FirstName" class="form-control" required />
+                            <span asp-validation-for="FirstName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 form-group mb-4">
+                            <label asp-for="MiddleName" class="font-weight-bold text-gray-700">Middle Name</label>
+                            <input asp-for="MiddleName" class="form-control" />
+                            <span asp-validation-for="MiddleName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 form-group mb-4">
+                            <label asp-for="LastName" class="font-weight-bold text-gray-700">Last Name <span class="text-danger">*</span></label>
+                            <input asp-for="LastName" class="form-control" required />
+                            <span asp-validation-for="LastName" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row border-top pt-3 mt-2">
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="Position" class="font-weight-bold text-gray-700">Job Title / Position</label>
+                            <input asp-for="Position" class="form-control" />
+                            <span asp-validation-for="Position" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="DeptID" class="font-weight-bold text-gray-700">Department</label>
+                            <select asp-for="DeptID" class="form-control" asp-items="ViewBag.DeptID">
+                                <option value="">-- Select Department --</option>
+                            </select>
+                            <span asp-validation-for="DeptID" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group border-top pt-3 mt-4">
+                        <button type="submit" class="btn text-white font-weight-bold px-4" style="background-color: var(--brand-navy);">
+                            <i class="fas fa-save mr-2"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

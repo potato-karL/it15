@@ -1,0 +1,310 @@
+@{
+    ViewData["Title"] = "Executive Dashboard";
+}
+
+<div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="mb-4">
+        <h1 class="h3 mb-0 text-gray-800">📊 Executive Asset Dashboard</h1>
+        <p class="text-muted mt-1">Real-time asset management & financial overview</p>
+    </div>
+
+    <!-- FINANCIAL HEALTH SECTION -->
+    <div class="row mb-4">
+        <!-- Total Asset Value -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-primary text-uppercase mb-1">
+                        <small class="font-weight-bold">💰 Total Asset Value</small>
+                    </div>
+                    <div class="h3 mb-0 font-weight-bold text-gray-800">
+                        ₱@ViewBag.TotalAssetValue.ToString("N2")
+                    </div>
+                    <div class="mt-2 text-xs"><span class="badge badge-success">Purchase Value</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Book Value -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-success text-uppercase mb-1">
+                        <small class="font-weight-bold">📈 Current Book Value</small>
+                    </div>
+                    <div class="h3 mb-0 font-weight-bold text-gray-800">
+                        ₱@ViewBag.TotalCurrentValue.ToString("N2")
+                    </div>
+                    <div class="mt-2 text-xs">
+                        <span class="badge badge-info">@ViewBag.RetentionValue</span> retained
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Depreciation -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-warning text-uppercase mb-1">
+                        <small class="font-weight-bold">📉 Total Depreciation</small>
+                    </div>
+                    <div class="h3 mb-0 font-weight-bold text-gray-800">
+                        ₱@ViewBag.TotalDepreciation.ToString("N2")
+                    </div>
+                    <div class="mt-2 text-xs">
+                        <span class="badge badge-warning">Loss to Date</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Write-off Loss (This Year) -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-danger shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-danger text-uppercase mb-1">
+                        <small class="font-weight-bold">🔴 Write-off Loss (YTD)</small>
+                    </div>
+                    <div class="h3 mb-0 font-weight-bold text-gray-800">
+                        ₱@ViewBag.WriteOffLoss.ToString("N2")
+                    </div>
+                    <div class="mt-2 text-xs">
+                        <span class="badge badge-danger">@ViewBag.WriteOffs items</span> disposed
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OPERATIONAL HEALTH SECTION -->
+    <div class="row mb-4">
+        <!-- Total Assets -->
+        <div class="col-xl-2 col-md-6 mb-4">
+            <div class="card shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="h5 mb-0 font-weight-bold">📦 Assets</div>
+                    <div class="h4 text-primary mt-2">@ViewBag.TotalAssets</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Under Maintenance (⚠️ ALERT) -->
+        <div class="col-xl-2 col-md-6 mb-4">
+            <div class="card shadow h-100 py-2 @(ViewBag.UnderMaintenance > 0 ? "border-left-warning" : "")">
+                <div class="card-body">
+                    <div class="h5 mb-0 font-weight-bold">🔧 In Maintenance</div>
+                    <div class="h4 @(ViewBag.UnderMaintenance > 0 ? "text-warning" : "text-secondary") mt-2">
+                        @ViewBag.UnderMaintenance
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Damage Reports (⚠️ CRITICAL) -->
+        <div class="col-xl-2 col-md-6 mb-4">
+            <div class="card shadow h-100 py-2 @(ViewBag.DamagedReports > 0 ? "border-left-danger" : "")">
+                <div class="card-body">
+                    <div class="h5 mb-0 font-weight-bold">🚨 Damage Reports</div>
+                    <div class="h4 @(ViewBag.DamagedReports > 0 ? "text-danger" : "text-secondary") mt-2">
+                        @ViewBag.DamagedReports
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Requests -->
+        <div class="col-xl-2 col-md-6 mb-4">
+            <div class="card shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="h5 mb-0 font-weight-bold">📋 Requests</div>
+                    <div class="h4 text-info mt-2">@ViewBag.PendingRequests</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Depreciation Risk -->
+        <div class="col-xl-2 col-md-6 mb-4">
+            <div class="card shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="h5 mb-0 font-weight-bold">⚠️ Old Assets</div>
+                    <div class="h4 text-secondary mt-2">@ViewBag.DepreciationRisk</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Avg Asset Age -->
+        <div class="col-xl-2 col-md-6 mb-4">
+            <div class="card shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="h5 mb-0 font-weight-bold">📅 Avg Age</div>
+                    <div class="h4 text-secondary mt-2">@ViewBag.AverageAssetAge yrs</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHARTS SECTION -->
+    <div class="row mb-4">
+        <!-- Asset Status Pie Chart -->
+        <div class="col-xl-6 col-lg-5">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 bg-primary text-white">
+                    <h6 class="m-0 font-weight-bold">📊 Asset Status Distribution</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Asset Category Chart -->
+        <div class="col-xl-6 col-lg-5">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 bg-success text-white">
+                    <h6 class="m-0 font-weight-bold">📈 Assets by Category</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Maintenance Costs Trend -->
+    <div class="row mb-4">
+        <div class="col-xl-12">
+            <div class="card shadow">
+                <div class="card-header py-3 bg-warning text-white">
+                    <h6 class="m-0 font-weight-bold">💸 Maintenance Costs Trend (Last 6 Months)</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="maintenanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUSINESS INTELLIGENCE INSIGHTS -->
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card shadow">
+                <div class="card-header py-3 bg-dark text-white">
+                    <h6 class="m-0 font-weight-bold">🎯 Executive Insights & Recommendations</h6>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info" role="alert">
+                        <h6 class="alert-heading">💡 Depreciation Analysis</h6>
+                        <p class="mb-0">
+                            Your assets have depreciated by <strong>₱@ViewBag.TotalDepreciation.ToString("N2")</strong>
+                            with only <strong>@ViewBag.RetentionValue</strong> book value remaining.
+                            At current depreciation rate, consider replacement strategy for older assets.
+                        </p>
+                    </div>
+
+                    @if (ViewBag.UnderMaintenance > 0)
+                    {
+                        <div class="alert alert-warning" role="alert">
+                            <h6 class="alert-heading">⚠️ Maintenance Alert</h6>
+                            <p class="mb-0">
+                                <strong>@ViewBag.UnderMaintenance assets</strong> currently under maintenance.
+                                Monitor repair costs closely to avoid budget overruns.
+                            </p>
+                        </div>
+                    }
+
+                    @if (ViewBag.DamagedReports > 0)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            <h6 class="alert-heading">🚨 Critical: Damage Reports Pending</h6>
+                            <p class="mb-0">
+                                <strong>@ViewBag.DamagedReports reports</strong> require immediate review.
+                                Approve repairs or approve for write-off to avoid indefinite losses.
+                            </p>
+                        </div>
+                    }
+
+                    @if (ViewBag.DepreciationRisk != "0%")
+                    {
+                        <div class="alert alert-secondary" role="alert">
+                            <h6 class="alert-heading">📉 Asset Age Risk</h6>
+                            <p class="mb-0">
+                                <strong>@ViewBag.DepreciationRisk</strong> of your fleet is over 5 years old.
+                                Plan capital expenditure for replacements to maintain operational efficiency.
+                            </p>
+                        </div>
+                    }
+
+                    <hr />
+                    <h6>📋 Recommended Actions:</h6>
+                    <ul class="mb-0">
+                        <li>Review and approve pending asset requests to avoid operational delays</li>
+                        <li>Process damaged item write-offs to maintain accurate financial records</li>
+                        <li>Budget for replacement of aging assets to prevent breakdowns</li>
+                        <li>Monitor maintenance costs trending to identify systemic issues</li>
+                        <li>Implement preventive maintenance schedule to reduce emergency repairs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+<script>
+    // Asset Status Chart
+    const statusCtx = document.getElementById('statusChart').getContext('2d');
+    const statusData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.AssetsByStatus));
+    
+    new Chart(statusCtx, {
+        type: 'doughnut',
+        data: {
+            labels: statusData.map(d => d.status),
+            datasets: [{
+                data: statusData.map(d => d.count),
+                backgroundColor: ['#4e73df', '#1cc88a', '#ffc300', '#e74c3c', '#95a5a6']
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+
+    // Category Chart
+    const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+    const categoryData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.AssetsByCategory));
+    
+    new Chart(categoryCtx, {
+        type: 'bar',
+        data: {
+            labels: categoryData.map(d => d.category),
+            datasets: [{
+                label: 'Count',
+                data: categoryData.map(d => d.count),
+                backgroundColor: '#28a745'
+            }]
+        },
+        options: { responsive: true, indexAxis: 'y' }
+    });
+
+    // Maintenance Costs Chart
+    const maintenanceCtx = document.getElementById('maintenanceChart').getContext('2d');
+    const maintenanceData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.MaintenanceByMonth));
+    
+    new Chart(maintenanceCtx, {
+        type: 'line',
+        data: {
+            labels: maintenanceData.map(d => d.month),
+            datasets: [{
+                label: 'Maintenance Cost (₱)',
+                data: maintenanceData.map(d => d.cost),
+                borderColor: '#ffc300',
+                backgroundColor: 'rgba(255, 195, 0, 0.1)',
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { display: true } } }
+    });
+</script>

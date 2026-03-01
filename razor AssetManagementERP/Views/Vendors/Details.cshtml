@@ -1,0 +1,63 @@
+@model AssetManagementERP.Models.Vendor
+
+@{
+    ViewData["Title"] = "Vendor Details";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-2">
+    <div>
+        <h1 class="h3 mb-1 text-gray-800 font-weight-bold">@Model.VendorName</h1>
+        <p class="text-muted small mb-0">Vendor Profile</p>
+    </div>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.VendorID" class="btn text-white shadow-sm mr-2" style="background-color: var(--brand-teal); border-radius: 8px;">
+            <i class="fas fa-pen fa-sm mr-1"></i> Edit
+        </a>
+        <a asp-action="Index" class="btn btn-outline-secondary shadow-sm font-weight-bold" style="border-radius: 8px;">
+            <i class="fas fa-arrow-left fa-sm mr-1"></i> Back
+        </a>
+    </div>
+</div>
+
+<div class="card shadow-sm" style="border-radius: 12px; border: none; overflow: hidden;">
+    <div class="card-header py-3 bg-white" style="border-bottom: 2px solid var(--brand-navy);">
+        <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);">
+            <i class="fas fa-briefcase mr-2 text-muted"></i> Vendor Information
+        </h6>
+    </div>
+    <div class="card-body p-4">
+        <div class="row mb-3">
+            <div class="col-sm-4 text-muted font-weight-bold">Vendor Name</div>
+            <div class="col-sm-8 text-gray-900">@Model.VendorName</div>
+        </div>
+        <hr class="my-2" />
+        <div class="row mb-3 mt-3">
+            <div class="col-sm-4 text-muted font-weight-bold">Contact Person</div>
+            <div class="col-sm-8 text-gray-900">@(Model.ContactPerson ?? "N/A")</div>
+        </div>
+        <hr class="my-2" />
+        <div class="row mb-3 mt-3">
+            <div class="col-sm-4 text-muted font-weight-bold">Email</div>
+            <div class="col-sm-8 text-gray-900">
+                @if (!string.IsNullOrEmpty(Model.Email))
+                {
+                    <a href="mailto:@Model.Email">@Model.Email</a>
+                }
+                else
+                {
+                    <span>N/A</span>
+                }
+            </div>
+        </div>
+        <hr class="my-2" />
+        <div class="row mb-3 mt-3">
+            <div class="col-sm-4 text-muted font-weight-bold">Phone Number</div>
+            <div class="col-sm-8 text-gray-900">@(Model.PhoneNumber ?? "N/A")</div>
+        </div>
+        <hr class="my-2" />
+        <div class="row mt-3">
+            <div class="col-sm-4 text-muted font-weight-bold">Address</div>
+            <div class="col-sm-8 text-gray-900">@(Model.Address ?? "N/A")</div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,86 @@
+﻿@model IEnumerable<AssetManagementERP.Models.AssetAssignment>
+
+@{
+    ViewData["Title"] = "My Dashboard";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-2">
+    <div>
+        <h1 class="h3 mb-1 text-gray-800 font-weight-bold">My Employee Dashboard</h1>
+        @* <div class="alert alert-danger font-weight-bold">
+            DEBUG INFO: Your exact Role is:
+            @foreach (var claim in User.Claims.Where(c => c.Type == System.Security.Claims.ClaimTypes.Role))
+            {
+                <span>"@claim.Value" </span>
+            }
+        </div> *@
+        <p class="text-muted small mb-0">View and manage the equipment currently assigned to you.</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-xl-4 col-md-6">
+        <div class="card shadow-sm h-100 py-2 border-0" style="border-radius: 10px; border-left: 4px solid var(--brand-teal) !important;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1" style="color: var(--brand-teal);">
+                            My Assigned Assets
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@ViewBag.AssetCount Item(s)</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-laptop fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4 border-0" style="border-radius: 12px; overflow: hidden;">
+    <div class="card-header py-3 bg-white" style="border-bottom: 2px solid var(--brand-navy);">
+        <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);">
+            <i class="fas fa-clipboard-list mr-2 text-muted"></i> Items in my Custody
+        </h6>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0" width="100%" cellspacing="0">
+                <thead style="background-color: #f8f9fc; color: #4e73df;">
+                    <tr>
+                        <th class="border-0 pl-4">Asset Tag</th>
+                        <th class="border-0">Item Name</th>
+                        <th class="border-0">Date Assigned</th>
+                        <th class="border-0 text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="align-middle pl-4 font-weight-bold text-dark">@item.Asset?.AssetTag</td>
+                                <td class="align-middle">@item.Asset?.AssetName</td>
+                                <td class="align-middle">@(item.AssignedDate?.ToString("MMM dd, yyyy") ?? "N/A")</td>
+                                <td class="align-middle text-center">
+                                    <span class="badge badge-success px-3 py-2" style="border-radius: 20px;">Active</span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-5">
+                                <i class="fas fa-box-open fa-3x mb-3 text-gray-300 d-block"></i>
+                                <i>You do not have any assets currently assigned to you.</i>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

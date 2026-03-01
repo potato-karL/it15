@@ -1,0 +1,133 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-2">
+    <div>
+        <h1 class="h3 mb-1 text-gray-800 font-weight-bold">System Administration</h1>
+        @* <div class="alert alert-danger font-weight-bold">
+            DEBUG INFO: Your exact Role is:
+            @foreach (var claim in User.Claims.Where(c => c.Type == System.Security.Claims.ClaimTypes.Role))
+            {
+                <span>"@claim.Value" </span>
+            }
+        </div> *@
+        <p class="text-muted small mb-0">Overview of your entire asset inventory and system status.</p>
+    </div>
+    @* <a asp-controller="Assets" asp-action="Create" class="btn text-white shadow-sm font-weight-bold transition-hover" style="background-color: var(--brand-teal);">
+        <i class="fas fa-plus fa-sm mr-2"></i> Register New Asset
+    </a> *@
+</div>
+
+<div class="row">
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2" style="border-radius: 10px; border-left: 4px solid var(--brand-navy) !important;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1" style="color: var(--brand-navy);">
+                            Total Registered Assets
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            @ViewBag.TotalAssets
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-boxes fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-success shadow h-100 py-2" style="border-radius: 10px; border-left: 4px solid var(--brand-teal) !important;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1" style="color: var(--brand-teal);">
+                            Total Asset Value
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            ₱@(((decimal)(ViewBag.TotalAssetValue ?? 0)).ToString("N2"))
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-money-bill-wave fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card shadow h-100 py-2" style="border-radius: 10px; border-left: 4px solid #1cc88a !important;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                            Available in Stock
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            @ViewBag.AvailableCount
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card shadow h-100 py-2" style="border-radius: 10px; border-left: 4px solid #f6c23e !important;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                            Currently Assigned
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            @ViewBag.AssignedCount
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-user-tag fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-2">
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow mb-4" style="border-radius: 12px; border: none;">
+            <div class="card-header py-3 bg-white" style="border-bottom: 2px solid var(--brand-navy);">
+                <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);">Quick Management</h6>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a asp-controller="Assets" asp-action="Index" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <div><i class="fas fa-laptop mr-3 text-muted"></i> Manage Asset Inventory</div>
+                        <i class="fas fa-chevron-right text-sm text-gray-400"></i>
+                    </a>
+                    <a asp-controller="Categories" asp-action="Index" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <div><i class="fas fa-tags mr-3 text-muted"></i> Manage Categories</div>
+                        <i class="fas fa-chevron-right text-sm text-gray-400"></i>
+                    </a>
+                    <a asp-controller="Departments" asp-action="Index" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <div><i class="fas fa-building mr-3 text-muted"></i> Manage Departments</div>
+                        <i class="fas fa-chevron-right text-sm text-gray-400"></i>
+                    </a>
+                    <a asp-controller="Locations" asp-action="Index" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <div><i class="fas fa-map-marker-alt mr-3 text-muted"></i> Manage Locations</div>
+                        <i class="fas fa-chevron-right text-sm text-gray-400"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,69 @@
+﻿@model IEnumerable<AssetManagementERP.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employee Directory";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-4 mt-2">
+    <div>
+        <h1 class="h3 mb-0 text-gray-800 font-weight-bold">Employee Directory</h1>
+    </div>
+    <div>
+        @* <a asp-action="ArchivedList" class="btn btn-outline-secondary shadow-sm mr-2" style="border-radius: 8px; padding: 0.6rem 1.2rem; font-weight: bold;">
+            <i class="fas fa-archive mr-1"></i> View Archive
+        </a> *@
+        <a asp-action="Create" class="btn shadow-sm text-white font-weight-bold" style="background-color: #1cc88a; border-radius: 8px; padding: 0.6rem 1.2rem;">
+            <i class="fas fa-user-plus fa-sm text-white-50 mr-1"></i> Register Employee
+        </a>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4" style="border-radius: 12px; border: none; overflow: hidden;">
+    <div class="card-header py-3 bg-white" style="border-bottom: 2px solid var(--brand-navy);">
+        <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);"><i class="fas fa-users mr-2 text-muted"></i> Active Personnel</h6>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive p-4">
+            <table class="table table-hover table-borderless w-100" id="dataTable" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>ID #</th>
+                        <th>Name</th>
+                        <th>Position</th>
+                        <th>Department</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody style="border-top: none;">
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr style="border-bottom: 1px solid #edf0f5;">
+                                <td class="align-middle text-muted font-weight-bold">@item.EmpNumber</td>
+                                <td class="align-middle font-weight-bold text-gray-700">
+                                    <i class="fas fa-user-circle text-gray-400 mr-2 fa-lg"></i>
+                                    @item.LastName, @item.FirstName @item.MiddleName
+                                </td>
+                                <td class="align-middle text-muted">@(item.Position ?? "N/A")</td>
+                                <td class="align-middle text-muted">
+                                    @(item.Dept?.DeptName ?? "Unassigned")
+                                </td>
+                                <td class="align-middle text-center">
+                                    <a asp-action="Edit" asp-route-id="@item.EmpID" class="action-icon mr-3" style="color: var(--brand-navy);" title="Edit">
+                                        <i class="far fa-edit"></i>
+                                    </a>
+                                    <form asp-action="Archive" asp-route-id="@item.EmpID" method="post" class="d-inline" onsubmit="return confirm('Archive this employee? they can be restored later.');">
+                                        <button type="submit" class="btn btn-link action-icon text-secondary p-0 border-0 align-baseline" title="Archive">
+                                            <i class="fas fa-file-archive"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,101 @@
+﻿@model IEnumerable<AssetManagementERP.Models.Asset>
+
+@{
+    ViewData["Title"] = "Dashboard";
+
+    // 1. SAFELY extract all ViewBag data at the very top.
+    // By converting them to standard C# variables first, we completely avoid the 'dynamic' crash!
+
+    decimal safeAssetValue = 0m;
+    if (ViewBag.TotalAssetValue != null) safeAssetValue = Convert.ToDecimal(ViewBag.TotalAssetValue);
+
+    decimal safePOCost = 0m;
+    if (ViewBag.TotalPOCost != null) safePOCost = Convert.ToDecimal(ViewBag.TotalPOCost);
+
+    int safeTotalAssets = 0;
+    if (ViewBag.TotalAssets != null) safeTotalAssets = Convert.ToInt32(ViewBag.TotalAssets);
+
+    int safePendingPOs = 0;
+    if (ViewBag.PendingPOs != null) safePendingPOs = Convert.ToInt32(ViewBag.PendingPOs);
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-3">
+    <h1 class="h3 mb-0 text-gray-800 font-weight-bold">Company Dashboard</h1>
+    <a href="#" class="btn btn-primary rounded-pill shadow-sm px-4 py-2">
+        <i class="fas fa-download fa-sm text-white-50 mr-2"></i> Generate Report
+    </a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card shadow-sm h-100 py-2" style="border-radius: 12px; border-left: 5px solid var(--brand-navy, #2e59d9);">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1" style="color: #2e59d9;">Total Asset Value</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            ₱@safeAssetValue.ToString("N2")
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-wallet fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card shadow-sm h-100 py-2" style="border-radius: 12px; border-left: 5px solid #1cc88a;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Registered Assets</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            @safeTotalAssets <span class="small text-muted font-weight-normal">Items</span>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-boxes fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card shadow-sm h-100 py-2" style="border-radius: 12px; border-left: 5px solid #36b9cc;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Total Procurement</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            ₱@safePOCost.ToString("N2")
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-file-invoice-dollar fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card shadow-sm h-100 py-2" style="border-radius: 12px; border-left: 5px solid #f6c23e;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Pending Orders</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            @safePendingPOs <span class="small text-muted font-weight-normal">Orders</span>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-clock fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

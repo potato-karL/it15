@@ -1,0 +1,149 @@
+@model IEnumerable<AssetManagementERP.Models.AssetRequest>
+
+@{
+    ViewData["Title"] = "Asset Requests";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800 font-weight-bold">Asset Requests</h1>
+    <a asp-action="Create" class="d-none d-sm-inline-block btn btn-sm shadow-sm" style="background-color: var(--brand-teal); color: white; border-radius: 8px;">
+        <i class="fas fa-plus fa-sm text-white-50"></i> New Request
+    </a>
+</div>
+
+<div class="card shadow-sm mb-4 border-0">
+    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+        <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);">Request History</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Requested By</th>
+                        <th>Item Needed</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null)
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.RequestDate.ToString("MMM dd, yyyy")</td>
+                                <td>@item.RequestedByUserID</td>
+                                <td>@item.ItemRequested</td>
+                                <td>
+                                    @if (item.Status == "Pending")
+                                    {
+                                        <span class="badge badge-warning px-2 py-1" style="border-radius: 4px;">⏳ Pending</span>
+                                    }
+                                    else if (item.Status == "Approved")
+                                    {
+                                        <span class="badge badge-success px-2 py-1" style="border-radius: 4px;">✅ Approved</span>
+                                    }
+                                    else if (item.Status == "Rejected")
+                                    {
+                                        <span class="badge badge-danger px-2 py-1" style="border-radius: 4px;">❌ Rejected</span>
+                                    }
+                                    else if (item.Status == "PO Created")
+                                    {
+                                        <span class="badge badge-info px-2 py-1" style="border-radius: 4px;">📦 PO Created</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-secondary px-2 py-1" style="border-radius: 4px;">@item.Status</span>
+                                    }
+                                </td>
+                                <td style="white-space: nowrap;">
+                                    <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary shadow-sm" style="border-radius: 6px;" data-toggle="tooltip" title="View Details">
+                                        <i class="fas fa-eye mr-1"></i> View
+                                    </a>
+
+                                    @if (User.IsInRole("Asset Manager") || User.IsInRole("System Admin"))
+                                    {
+                                        @if (item.Status == "Pending")
+                                        {
+                                            <button type="button" class="btn btn-sm btn-success shadow-sm" style="border-radius: 6px;" data-toggle="modal" data-target="#approveModal@item.ID" title="Approve Request">
+                                                <i class="fas fa-check mr-1"></i> Approve
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-danger shadow-sm" style="border-radius: 6px;" data-toggle="modal" data-target="#rejectModal@item.ID" title="Reject Request">
+                                                <i class="fas fa-times mr-1"></i> Reject
+                                            </button>
+                                        }
+                                    }
+                                </td>
+                            </tr>
+
+                            <!-- Approve Modal -->
+                            <div class="modal fade" id="approveModal@item.ID" tabindex="-1" role="dialog" aria-labelledby="approveLabel@item.ID" aria-hidden="true">
+                                <div class="modal-dialog modal-sm" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header" style="background-color: #28a745; color: white; border-radius: 12px 12px 0 0;">
+                                            <h5 class="modal-title" id="approveLabel@item.ID">
+                                                <i class="fas fa-check-circle mr-2"></i> Approve Request
+                                            </h5>
+                                            <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <form asp-action="ApproveRequest" method="post">
+                                            <input type="hidden" name="id" value="@item.ID" />
+                                            <div class="modal-body">
+                                                <p>Are you sure you want to approve this asset request?</p>
+                                                <p class="text-muted"><strong>Item:</strong> @item.ItemRequested</p>
+                                                <p class="text-muted"><strong>Requested by:</strong> @item.RequestedByUserID</p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
+                                                <button type="submit" class="btn text-white btn-sm" style="background-color: #28a745;">
+                                                    <i class="fas fa-check mr-1"></i> Approve
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Reject Modal -->
+                            <div class="modal fade" id="rejectModal@item.ID" tabindex="-1" role="dialog" aria-labelledby="rejectLabel@item.ID" aria-hidden="true">
+                                <div class="modal-dialog modal-sm" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header" style="background-color: #dc3545; color: white; border-radius: 12px 12px 0 0;">
+                                            <h5 class="modal-title" id="rejectLabel@item.ID">
+                                                <i class="fas fa-times-circle mr-2"></i> Reject Request
+                                            </h5>
+                                            <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <form asp-action="RejectRequest" method="post">
+                                            <input type="hidden" name="id" value="@item.ID" />
+                                            <div class="modal-body">
+                                                <p>Are you sure you want to reject this asset request?</p>
+                                                <p class="text-muted"><strong>Item:</strong> @item.ItemRequested</p>
+                                                <div class="form-group mt-3">
+                                                    <label for="comments@item.ID" class="font-weight-bold">Comments (Optional)</label>
+                                                    <textarea name="comments" id="comments@item.ID" class="form-control" rows="2" placeholder="Reason for rejection..."></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
+                                                <button type="submit" class="btn text-white btn-sm" style="background-color: #dc3545;">
+                                                    <i class="fas fa-times mr-1"></i> Reject
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

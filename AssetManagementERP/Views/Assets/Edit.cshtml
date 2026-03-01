@@ -1,0 +1,107 @@
+﻿@model AssetManagementERP.Models.Asset
+
+@{
+    ViewData["Title"] = "Edit Asset";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-2">
+    <div>
+        <h1 class="h3 mb-1 text-gray-800 font-weight-bold">Update Asset</h1>
+        <p class=\"text-muted small mb-0\">Modify asset details and hardware specifications.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary shadow-sm font-weight-bold">
+        <i class="fas fa-arrow-left fa-sm mr-2"></i> Back to Registry
+    </a>
+</div>
+
+<div class="card shadow-sm mb-4" style="border-radius: 12px; border: none; overflow: hidden;">
+    <div class="card-header py-3 bg-white" style="border-bottom: 2px solid var(--brand-navy);">
+        <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);">
+            <i class="fas fa-desktop mr-2 text-muted"></i> Asset Information
+        </h6>
+    </div>
+
+    <div class="card-body p-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+            
+            <input type="hidden" asp-for="AssetID" />
+            <input type="hidden" asp-for="IsArchived" />
+
+            <div class="row">
+                <div class="col-md-6 pr-md-4 border-right">
+                    <h6 class="font-weight-bold text-gray-700 mb-3 border-bottom pb-2">General Details</h6>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="AssetTag" class="font-weight-bold text-gray-700">Asset Tag (Read-Only)</label>
+                        <input asp-for="AssetTag" class="form-control bg-light" readonly />
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="AssetName" class="font-weight-bold text-gray-700">Item Name</label>
+                        <input asp-for="AssetName" class="form-control" />
+                        <span asp-validation-for="AssetName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="CategoryID" class="font-weight-bold text-gray-700">Category</label>
+                        <select asp-for="CategoryID" class="form-control" asp-items="ViewBag.CategoryID"></select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="LocationID" class="font-weight-bold text-gray-700">Location</label>
+                        <select asp-for="LocationID" class="form-control" asp-items="ViewBag.LocationID"></select>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="DeptID" class="font-weight-bold text-gray-700">Department</label>
+                        <select asp-for="DeptID" class="form-control" asp-items="ViewBag.DeptID"></select>
+                    </div>
+                </div>
+
+                <div class="col-md-6 pl-md-4">
+                    <h6 class="font-weight-bold text-gray-700 mb-3 border-bottom pb-2">Purchasing & Status</h6>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="Status" class="font-weight-bold text-gray-700">Current Status</label>
+                        <select asp-for="Status" class="form-control">
+                            <option value="Available">Available</option>
+                            <option value="Assigned">Assigned</option>
+                            <option value="Under Maintenance">Under Maintenance</option>
+                            <option value="Retired">Retired</option>
+                        </select>
+                        <span asp-validation-for="Status" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="PurchaseCost" class="font-weight-bold text-gray-700">Purchase Cost (₱)</label>
+                        <input asp-for="PurchaseCost" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="PurchaseCost" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="PurchaseDate" class="font-weight-bold text-gray-700">Purchase Date</label>
+                        <input asp-for="PurchaseDate" type="date" class="form-control" />
+                        <span asp-validation-for="PurchaseDate" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="WarrantyExpiry" class="font-weight-bold text-gray-700">Warranty Expiry</label>
+                        <input asp-for="WarrantyExpiry" type="date" class="form-control" />
+                        <span asp-validation-for="WarrantyExpiry" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+                <button type="submit" class="btn text-white shadow-sm font-weight-bold px-4" style="background-color: var(--brand-teal);">
+                    <i class="fas fa-save mr-2"></i> Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

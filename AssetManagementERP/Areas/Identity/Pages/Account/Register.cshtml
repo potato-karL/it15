@@ -1,0 +1,236 @@
+﻿@page
+@model RegisterModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Enterprise Registration</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="~/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link href="~/css/sb-admin-2.min.css" rel="stylesheet">
+
+    <style>
+        /* Exact same styling as Login for consistency */
+        :root {
+            --brand-navy: #1F3A5F;
+            --brand-teal: #4C9F88;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        .bg-blur-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80') center center no-repeat;
+            background-size: cover;
+            filter: blur(8px);
+            transform: scale(1.05);
+            z-index: -1;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 18, 30, 0.7);
+            z-index: -1;
+        }
+
+        .full-height-center {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-login {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+
+        .brand-side {
+            background: linear-gradient(145deg, var(--brand-navy) 0%, #152a45 40%, var(--brand-teal) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+            position: relative;
+        }
+
+        .logo-img {
+            max-width: 140px;
+            height: auto;
+            margin-bottom: 35px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+        }
+
+        .form-side {
+            background-color: #ffffff;
+            padding: 50px 50px; /* Slightly reduced padding to fit the extra fields */
+        }
+
+        .form-control-user {
+            font-size: 0.95rem;
+            padding: 1.2rem 1.25rem;
+            border-radius: 10px;
+            background-color: #f4f6f9;
+            border: 1px solid #e3e6f0;
+            color: #495057;
+            transition: all 0.3s ease;
+        }
+
+            .form-control-user:focus {
+                background-color: #ffffff;
+                border-color: var(--brand-teal);
+                box-shadow: 0 0 0 4px rgba(76, 159, 136, 0.15);
+            }
+
+        .btn-brand {
+            background-color: var(--brand-navy);
+            border-color: var(--brand-navy);
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 600;
+            padding: 0.9rem;
+            border-radius: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(31, 58, 95, 0.25);
+        }
+
+            .btn-brand:hover {
+                background-color: var(--brand-teal);
+                border-color: var(--brand-teal);
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(76, 159, 136, 0.4);
+            }
+    </style>
+</head>
+<body>
+
+    <div class="bg-blur-wrapper"></div>
+    <div class="bg-overlay"></div>
+
+    <div class="container full-height-center">
+        <div class="col-xl-10 col-lg-12 col-md-9">
+
+            <div class="card card-login mt-4 mb-4">
+                <div class="card-body p-0">
+                    <div class="row" style="min-height: 550px;">
+
+                        <div class="col-lg-6 brand-side d-none d-lg-flex">
+                            <div class="text-center w-100">
+                                <img src="~/img/logo2r.png" alt="Enterprise Logo" class="logo-img">
+                                <h2 class="text-white font-weight-bold mb-2" style="font-size: 1.8rem; letter-spacing: 0.5px;">
+                                    Enterprise Fixed Asset
+                                </h2>
+                                <h5 class="mb-0" style="color: rgba(255,255,255,0.75); font-weight: 400; font-size: 1.05rem; line-height: 1.6;">
+                                    Lifecycle & Procurement<br>Management System
+                                </h5>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 form-side d-flex flex-column justify-content-center">
+                            <div class="text-center mb-4">
+                                <h1 class="h3 text-gray-900 font-weight-bold mb-2">Create an Account</h1>
+                                <p class="text-muted mb-0">Register as a new system user</p>
+                            </div>
+
+                            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="user">
+                                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                                <div class="form-group mb-3">
+                                    <label class="small font-weight-bold text-gray-700 ml-1">Email Address</label>
+                                    <input asp-for="Input.Email" class="form-control form-control-user" placeholder="Enter email address" autocomplete="username">
+                                    <span asp-validation-for="Input.Email" class="text-danger small ml-2"></span>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label class="small font-weight-bold text-gray-700 ml-1">Password</label>
+                                    <input asp-for="Input.Password" class="form-control form-control-user" placeholder="Create a password" autocomplete="new-password">
+                                    <span asp-validation-for="Input.Password" class="text-danger small ml-2"></span>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label class="small font-weight-bold text-gray-700 ml-1">Confirm Password</label>
+                                    <input asp-for="Input.ConfirmPassword" class="form-control form-control-user" placeholder="Repeat password" autocomplete="new-password">
+                                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger small ml-2"></span>
+                                </div>
+
+                                <hr class="mt-4 mb-4" style="border-top: 1px solid #e3e6f0;">
+                                <h6 class="text-gray-900 font-weight-bold mb-3 ml-1">Personal Details</h6>
+
+                                <div class="row">
+                                    <div class="col-sm-6 form-group mb-3">
+                                        <label class="small font-weight-bold text-gray-700 ml-1">First Name</label>
+                                        <input asp-for="Input.FirstName" class="form-control form-control-user" placeholder="First Name">
+                                        <span asp-validation-for="Input.FirstName" class="text-danger small ml-2"></span>
+                                    </div>
+                                    <div class="col-sm-6 form-group mb-3">
+                                        <label class="small font-weight-bold text-gray-700 ml-1">Last Name</label>
+                                        <input asp-for="Input.LastName" class="form-control form-control-user" placeholder="Last Name">
+                                        <span asp-validation-for="Input.LastName" class="text-danger small ml-2"></span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mb-4">
+                                    <label class="small font-weight-bold text-gray-700 ml-1">Employee ID / Number</label>
+                                    <input asp-for="Input.EmpNumber" class="form-control form-control-user" placeholder="e.g. EMP-1001">
+                                    <span asp-validation-for="Input.EmpNumber" class="text-danger small ml-2"></span>
+                                </div>
+                                <hr class="mt-4 mb-4" style="border-top: 1px solid #e3e6f0;">
+                                <div class="form-group mb-4">
+                                    <label class="small font-weight-bold text-gray-700 ml-1">Account Role</label>
+                                    <select asp-for="Input.Role" class="form-control" style="border-radius: 10px; background-color: #f4f6f9; border: 1px solid #e3e6f0; height: 50px;" required>
+                                        <option value="">-- Select a Role --</option>
+                                        <option value="System Admin">System Admin</option>
+                                        <option value="Procurement Officer">Procurement Officer</option>
+                                        <option value="Department Head">Department Head</option>
+                                        <option value="Asset Manager">Asset Manager</option>
+                                        <option value="Employee">Employee</option>
+                                    </select>
+                                    <span asp-validation-for="Input.Role" class="text-danger small ml-2"></span>
+                                </div>
+
+                                <button id="registerSubmit" type="submit" class="btn btn-brand btn-user btn-block mt-4">
+                                    Register Account <i class="fas fa-user-plus ml-2"></i>
+                                </button>
+
+                                <div class="text-center mt-3">
+                                    <a asp-page="./Login" class="text-decoration-none" style="color: var(--brand-navy); font-size: 0.9rem; font-weight: 500;">
+                                        Already have an account? Login
+                                    </a>
+                                </div>
+                            </form>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="~/vendor/jquery/jquery.min.js"></script>
+    <script src="~/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="~/js/sb-admin-2.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+</body>
+</html>

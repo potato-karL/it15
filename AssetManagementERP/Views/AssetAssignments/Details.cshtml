@@ -1,0 +1,65 @@
+@model AssetManagementERP.Models.AssetAssignment
+
+@{
+    ViewData["Title"] = "Assignment Details";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-2">
+    <div>
+        <h1 class="h3 mb-1 text-gray-800 font-weight-bold">Assignment Details</h1>
+        <p class="text-muted small mb-0">View the complete assignment information.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary shadow-sm font-weight-bold">
+        <i class="fas fa-arrow-left fa-sm mr-2"></i> Back to Issuance Log
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-7">
+        <div class="card shadow-sm" style="border-radius: 12px; border: none;">
+            <div class="card-header py-3 bg-white" style="border-bottom: 2px solid var(--brand-navy);">
+                <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);"><i class="fas fa-info-circle mr-2"></i> Assignment Information</h6>
+            </div>
+            <div class="card-body p-4">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="font-weight-bold text-gray-700">Asset Tag</label>
+                        <p class="text-gray-800">@Model.Asset?.AssetTag</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="font-weight-bold text-gray-700">Asset Name</label>
+                        <p class="text-gray-800">@Model.Asset?.AssetName</p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="font-weight-bold text-gray-700">Assigned To</label>
+                        <p class="text-gray-800">@Model.Emp?.LastName, @Model.Emp?.FirstName</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="font-weight-bold text-gray-700">Date Issued</label>
+                        <p class="text-gray-800">@Model.AssignedDate?.ToString("MMM dd, yyyy")</p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="font-weight-bold text-gray-700">Return Date</label>
+                        <p class="text-gray-800">@(Model.ReturnDate?.ToString("MMM dd, yyyy") ?? "-")</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="font-weight-bold text-gray-700">Return Condition</label>
+                        <p class="text-gray-800">@(Model.ReturnCondition ?? "-")</p>
+                    </div>
+                </div>
+
+                <div class="form-group border-top pt-3 mt-4">
+                    <a asp-action="Edit" asp-route-id="@Model.AssignmentID" class="btn text-white font-weight-bold px-4" style="background-color: var(--brand-navy);">
+                        <i class="fas fa-edit mr-2"></i> Edit Assignment
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

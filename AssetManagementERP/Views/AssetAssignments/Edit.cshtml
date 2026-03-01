@@ -1,0 +1,86 @@
+@model AssetManagementERP.Models.AssetAssignment
+
+@{
+    ViewData["Title"] = "Edit Asset Assignment";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-2">
+    <div>
+        <h1 class="h3 mb-1 text-gray-800 font-weight-bold">Edit Asset Assignment</h1>
+        <p class="text-muted small mb-0">Modify which employee has this asset or change the issued date.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary shadow-sm font-weight-bold">
+        <i class="fas fa-arrow-left fa-sm mr-2"></i> Back to Issuance Log
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-7">
+        <div class="card shadow-sm mb-4" style="border-radius: 12px; border: none;">
+            <div class="card-header py-3 bg-white" style="border-bottom: 2px solid var(--brand-teal);">
+                <h6 class="m-0 font-weight-bold" style="color: var(--brand-teal);"><i class="fas fa-handshake mr-2"></i> Update Assignment Details</h6>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <input type="hidden" asp-for="AssignmentID" />
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="EmpID" class="font-weight-bold text-gray-700">Assign To Employee <span class="text-danger">*</span></label>
+                            <select asp-for="EmpID" class="form-control" asp-items="ViewBag.EmpID" required>
+                                <option value="">-- Select Employee --</option>
+                            </select>
+                            <span asp-validation-for="EmpID" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="AssetID" class="font-weight-bold text-gray-700">Hardware / Asset <span class="text-danger">*</span></label>
+                            <select asp-for="AssetID" class="form-control" asp-items="ViewBag.AssetID" required>
+                                <option value="">-- Select Asset --</option>
+                            </select>
+                            <span asp-validation-for="AssetID" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="AssignedDate" class="font-weight-bold text-gray-700">Date Issued</label>
+                            <input asp-for="AssignedDate" type="date" class="form-control" />
+                            <span asp-validation-for="AssignedDate" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group border-top pt-3 mt-4">
+                        <button type="submit" class="btn text-white font-weight-bold px-4" style="background-color: var(--brand-teal);">
+                            <i class="fas fa-save mr-2"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card shadow-sm mb-4 bg-light" style="border-radius: 12px; border: none;">
+            <div class="card-body">
+                <h6 class="font-weight-bold text-gray-800"><i class="fas fa-pencil-alt mr-2 text-warning"></i> Editing Tips</h6>
+                <p class="text-muted small mt-2">
+                    Use this form to correct assignment details or reassign an asset to a different employee.
+                </p>
+                <ul class="text-muted small pl-3">
+                    <li>Change the <strong>employee</strong> to reassign to someone else.</li>
+                    <li>Change the <strong>asset</strong> if the wrong item was issued.</li>
+                    <li>Update the <strong>issued date</strong> if it was recorded incorrectly.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,103 @@
+﻿@model AssetManagementERP.Models.EmployeeRegistrationViewModel
+
+@{
+    ViewData["Title"] = "Register Employee";
+}
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-4" style="border-radius: 12px; border: none;">
+            <div class="card-header py-3 bg-white" style="border-bottom: 2px solid var(--brand-teal);">
+                <h6 class="m-0 font-weight-bold" style="color: var(--brand-teal);">Personnel Details</h6>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row">
+                        <div class="col-md-4 form-group mb-4">
+                            <label asp-for="EmpNumber" class="font-weight-bold text-gray-700">Employee ID # <span class="text-danger">*</span></label>
+                            <input asp-for="EmpNumber" class="form-control" required />
+                            <span asp-validation-for="EmpNumber" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 form-group mb-4">
+                            <label asp-for="FirstName" class="font-weight-bold text-gray-700">First Name <span class="text-danger">*</span></label>
+                            <input asp-for="FirstName" class="form-control" required />
+                            <span asp-validation-for="FirstName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 form-group mb-4">
+                            <label asp-for="MiddleName" class="font-weight-bold text-gray-700">Middle Name</label>
+                            <input asp-for="MiddleName" class="form-control" />
+                            <span asp-validation-for="MiddleName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 form-group mb-4">
+                            <label asp-for="LastName" class="font-weight-bold text-gray-700">Last Name <span class="text-danger">*</span></label>
+                            <input asp-for="LastName" class="form-control" required />
+                            <span asp-validation-for="LastName" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row border-top pt-3 mt-2">
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="Position" class="font-weight-bold text-gray-700">Job Title / Position</label>
+                            <input asp-for="Position" class="form-control" />
+                            <span asp-validation-for="Position" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="DeptID" class="font-weight-bold text-gray-700">Department</label>
+
+                            <select asp-for="DeptID" class="form-control" asp-items="@(ViewBag.DepartmentList as IEnumerable<SelectListItem>)">
+                                <option value="">-- Select Department --</option>
+                            </select>
+
+                            <span asp-validation-for="DeptID" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <h6 class="font-weight-bold mb-3 mt-4" style="color: var(--brand-teal); border-bottom: 2px solid #e3e6f0; padding-bottom: 10px;">
+                        <i class="fas fa-user-shield mr-2 text-muted"></i> System Access
+                    </h6>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="Email" class="font-weight-bold text-gray-700 small">Email Address (Login Username) <span class="text-danger">*</span></label>
+                            <input asp-for="Email" class="form-control" required autocomplete="off" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="Password" class="font-weight-bold text-gray-700 small">Temporary Password <span class="text-danger">*</span></label>
+                            <input asp-for="Password" class="form-control" required autocomplete="new-password" type="password" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-4">
+                            <label asp-for="SelectedRole" class="font-weight-bold text-gray-700 small">Assign System Role <span class="text-danger">*</span></label>
+    
+                            <select asp-for="SelectedRole" class="form-control" asp-items="@(ViewBag.RoleList as IEnumerable<SelectListItem>)" required>
+                                <option value="">-- Select a Role --</option>
+                            </select>
+    
+                            <span asp-validation-for="SelectedRole" class="text-danger small"></span>
+                        </div>
+                    </div>
+                    <div class="form-group border-top pt-3 mt-4">
+                        <button type="submit" class="btn text-white font-weight-bold px-4" style="background-color: var(--brand-teal);">
+                            <i class="fas fa-save mr-2"></i> Save Employee
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

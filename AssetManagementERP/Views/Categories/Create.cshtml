@@ -1,0 +1,54 @@
+﻿@model AssetManagementERP.Models.Category
+
+@{
+    ViewData["Title"] = "Add New Category";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-2">
+    <div>
+        <h1 class="h3 mb-1 text-gray-800 font-weight-bold">Add Category</h1>
+        <p class="text-muted small mb-0">Create a new classification for your assets.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary shadow-sm font-weight-bold">
+        <i class="fas fa-arrow-left fa-sm mr-2"></i> Back to List
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card shadow-sm mb-4" style="border-radius: 12px; border: none;">
+            <div class="card-header py-3 bg-white" style="border-bottom: 2px solid var(--brand-teal);">
+                <h6 class="m-0 font-weight-bold" style="color: var(--brand-teal);">Category Details</h6>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="CategoryName" class="font-weight-bold text-gray-700">Category Name <span class="text-danger">*</span></label>
+                        <input asp-for="CategoryName" class="form-control" placeholder="e.g., Laptops, Furniture, Software..." required />
+                        <span asp-validation-for="CategoryName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="Description" class="font-weight-bold text-gray-700">Description <span class="text-muted font-weight-normal">(Optional)</span></label>
+                        <textarea asp-for="Description" class="form-control" rows="3" placeholder="Briefly describe what belongs in this category..."></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group border-top pt-3 mt-4">
+                        <button type="submit" class="btn text-white font-weight-bold px-4" style="background-color: var(--brand-teal);">
+                            <i class="fas fa-save mr-2"></i> Save Category
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

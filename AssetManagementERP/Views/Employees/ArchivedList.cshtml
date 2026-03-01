@@ -1,0 +1,50 @@
+﻿@model IEnumerable<AssetManagementERP.Models.Employee>
+
+<div class="container-fluid py-3">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="font-weight-bold text-secondary">Archived Employees</h3>
+            <p class="text-muted small">Viewing records that have been deactivated.</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-primary shadow-sm" style="border-radius: 8px;">
+            <i class="fas fa-arrow-left mr-1"></i> Back to Active List
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0" style="border-radius: 12px; overflow: hidden;">
+        <div class="card-header bg-secondary text-white py-3">
+            <h6 class="m-0 font-weight-bold"><i class="fas fa-archive mr-2"></i> Archive Vault</h6>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>Employee</th>
+                            <th>Department</th>
+                            <th>Archive Date</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="align-middle font-weight-bold text-muted">@item.FirstName @item.LastName</td>
+                                <td class="align-middle">@item.Dept?.DeptName</td>
+                                <td class="align-middle text-muted">Recently</td>
+                                <td class="align-middle text-center">
+                                    <form asp-action="Restore" asp-route-id="@item.EmpID" method="post" style="display:inline;">
+                                        <button type="submit" class="btn btn-sm btn-success shadow-sm" title="Restore to Active">
+                                            <i class="fas fa-undo mr-1"></i> Restore
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

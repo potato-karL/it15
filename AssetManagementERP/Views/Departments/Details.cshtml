@@ -1,0 +1,67 @@
+﻿@model AssetManagementERP.Models.Department
+
+@{
+    ViewData["Title"] = "Department Profile";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-2">
+    <div>
+        <h1 class="h3 mb-1 text-gray-800 font-weight-bold">@Model.DeptName</h1>
+        <p class="text-muted small mb-0">Department ID: <strong>@Model.DeptID</strong></p>
+    </div>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.DeptID" class="btn text-white shadow-sm mr-2" style="background-color: var(--brand-teal); border-radius: 8px;">
+            <i class="fas fa-pen fa-sm mr-1"></i> Edit Department
+        </a>
+        <a asp-action="Index" class="btn btn-outline-secondary shadow-sm font-weight-bold" style="border-radius: 8px;">
+            <i class="fas fa-arrow-left fa-sm mr-1"></i> Back
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-4" style="border-radius: 12px; border: none; overflow: hidden;">
+            <div class="card-header py-3 bg-white" style="border-bottom: 2px solid var(--brand-navy);">
+                <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);">
+                    <i class="fas fa-info-circle mr-2 text-muted"></i> Department Information
+                </h6>
+            </div>
+            <div class="card-body p-4">
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted font-weight-bold">Department Name</div>
+                    <div class="col-sm-8 text-gray-900 font-weight-500">@Model.DeptName</div>
+                </div>
+                <hr class="my-2" />
+                <div class="row mt-3">
+                    <div class="col-sm-4 text-muted font-weight-bold">Budget Code</div>
+                    <div class="col-sm-8 text-gray-900 font-weight-500">@Model.BudgetCode</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm mb-4" style="border-radius: 12px; border: none; overflow: hidden;">
+            <div class="card-header py-3 bg-white" style="border-bottom: 2px solid #1cc88a;">
+                <h6 class="m-0 font-weight-bold" style="color: #1cc88a;">
+                    <i class="fas fa-file-invoice-dollar mr-2"></i> Budget Details
+                </h6>
+            </div>
+            <div class="card-body p-4 bg-light">
+                <div class="mb-3">
+                    <div class="text-xs font-weight-bold text-uppercase mb-1 text-muted">Budget Code</div>
+                    <div class="h6 mb-0 text-gray-800">@Model.BudgetCode</div>
+                </div>
+                <div>
+                    <div class="text-xs font-weight-bold text-uppercase mb-1 text-muted">Status</div>
+                    <span class="badge badge-success px-3 py-2" style="border-radius: 6px;">Active</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

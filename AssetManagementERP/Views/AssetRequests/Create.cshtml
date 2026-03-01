@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Request New Asset";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Request New Asset</h1>
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary shadow-sm">
+        <i class="fas fa-arrow-left fa-sm"></i> Back to List
+    </a>
+</div>
+
+<form asp-action="Create" method="post">
+    <div class="card shadow mb-4 border-0">
+        <div class="card-header py-3 bg-white border-bottom-primary" style="border-bottom: 2px solid #4e73df;">
+            <h6 class="m-0 font-weight-bold text-primary">Asset Request Form</h6>
+        </div>
+        <div class="card-body">
+
+            <div class="form-group mb-3">
+                <label class="font-weight-bold text-dark">What do you need?</label>
+                <input type="text" name="ItemRequested" class="form-control" placeholder="e.g., Logitech G102 LIGHTSYNC Gaming Mouse" required />
+            </div>
+
+            <div class="form-group mb-4">
+                <label class="font-weight-bold text-dark">Business Justification</label>
+                <textarea name="Justification" class="form-control" rows="4" placeholder="Explain why you need this item..." required></textarea>
+                <small class="text-muted">Be specific. This will be reviewed by your Department Head.</small>
+            </div>
+
+            <div class="text-right">
+                <button type="submit" class="btn btn-primary px-4 shadow-sm">
+                    <i class="fas fa-paper-plane mr-1"></i> Submit Request
+                </button>
+            </div>
+
+        </div>
+    </div>
+</form>

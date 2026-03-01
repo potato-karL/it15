@@ -1,0 +1,80 @@
+﻿@model IEnumerable<AssetManagementERP.Models.Asset>
+
+@{
+    ViewData["Title"] = "Asset Registry";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800 font-weight-bold">Asset Registry</h1>
+    <a asp-action="Create" class="btn btn-primary shadow-sm" style="background-color: var(--brand-navy); border: none;">
+        <i class="fas fa-plus fa-sm text-white-50 mr-2"></i> Register New Asset
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);">Master Asset List</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Asset Tag</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Department</th>
+                        <th>Cost</th>
+                        <th>Status</th>
+                        <th style="width: 150px; text-align: center;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="font-weight-bold align-middle">@item.AssetTag</td>
+                            <td class="align-middle">@item.AssetName</td>
+
+                            <td class="align-middle">@item.Category?.CategoryName</td>
+                            <td class="align-middle">@item.Location?.LocationName</td>
+                            <td class="align-middle">@item.Department?.DeptName</td>
+
+                            <td class="align-middle font-weight-bold text-gray-700">₱@item.PurchaseCost.ToString("N2")</td>
+
+                            <td class="align-middle">
+                                @if (item.Status == "Available" || item.Status == "In Stock")
+                                {
+                                    <span class="badge badge-success px-2 py-1">Available</span>
+                                }
+                                else if (item.Status == "Assigned" || item.Status == "In Use")
+                                {
+                                    <span class="badge badge-primary px-2 py-1" style="background-color: var(--brand-navy);">Assigned</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-secondary px-2 py-1">@item.Status</span>
+                                }
+                            </td>
+
+                            <td class="text-center align-middle">
+                                <a asp-action="Edit" asp-route-id="@item.AssetID" class="action-icon" data-toggle="tooltip" title="Edit">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+                                <a asp-action="Details" asp-route-id="@item.AssetID" class="action-icon" data-toggle="tooltip" title="Details">
+                                    <i class="fas fa-info-circle"></i>
+                                </a>
+                                <form asp-action="Archive" asp-route-id="@item.AssetID" method="post" style="display: inline;" onclick="return confirm('Archive this asset?');">
+                                    <button type="submit" class="action-icon" data-toggle="tooltip" title="Archive">
+                                        <i class="fas fa-archive"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

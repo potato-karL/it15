@@ -1,0 +1,169 @@
+﻿@model AssetManagementERP.Models.Asset
+
+@{
+    ViewData["Title"] = "Register New Asset";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-2">
+    <div>
+        <h1 class="h3 mb-1 text-gray-800 font-weight-bold">@ViewData["Title"]</h1>
+        <p class="text-muted small mb-0">Fill in the details below to add a new record to the system.</p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-sm btn-light border shadow-sm text-muted font-weight-bold transition-hover">
+        <i class="fas fa-arrow-left fa-sm mr-1"></i> Back to List
+    </a>
+</div>
+
+<div class="card shadow-sm mb-4" style="border-radius: 12px; border: none; overflow: hidden;">
+    <div class="card-header py-3 bg-white" style="border-bottom: 2px solid var(--brand-navy);">
+        <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);">
+            <i class="fas fa-edit mr-2 text-muted"></i> Record Details
+        </h6>
+    </div>
+
+    <div class="card-body p-5">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+
+            <h6 class="text-uppercase text-muted font-weight-bold mb-3" style="font-size: 0.8rem; letter-spacing: 1px;">
+                Basic Information
+            </h6>
+
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <label class="small font-weight-bold text-gray-700">Asset Name / Title <span class="text-danger">*</span></label>
+                    <input asp-for="AssetName" class="form-control form-control-solid" placeholder="e.g. MacBook Pro 16-inch" required />
+                    <span asp-validation-for="AssetName" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="small font-weight-bold text-gray-700">Asset Tag <span class="text-danger">*</span></label>
+                    <input asp-for="AssetTag" class="form-control form-control-solid" placeholder="e.g. TAG-10294" required />
+                    <span asp-validation-for="AssetTag" class="text-danger small"></span>
+                </div>
+
+                @* NEW: Dynamic Category Dropdown *@
+                <div class="col-md-4 mb-3">
+                    <label class="small font-weight-bold text-gray-700">Category <span class="text-danger">*</span></label>
+                    <select asp-for="CategoryID" class="form-control form-control-solid custom-select" asp-items="ViewBag.CategoryID" required>
+                        <option value="">-- Select Category --</option>
+                    </select>
+                    <span asp-validation-for="CategoryID" class="text-danger small"></span>
+                </div>
+
+                @* NEW: Dynamic Department Dropdown *@
+                <div class="col-md-4 mb-3">
+                    <label class="small font-weight-bold text-gray-700">Department <span class="text-danger">*</span></label>
+                    <select asp-for="DeptID" class="form-control form-control-solid custom-select" asp-items="ViewBag.DeptID" required>
+                        <option value="">-- Select Department --</option>
+                    </select>
+                    <span asp-validation-for="DeptID" class="text-danger small"></span>
+                </div>
+
+                @* NEW: Dynamic Location Dropdown *@
+                <div class="col-md-4 mb-3">
+                    <label class="small font-weight-bold text-gray-700">Location <span class="text-danger">*</span></label>
+                    <select asp-for="LocationID" class="form-control form-control-solid custom-select" asp-items="ViewBag.LocationID" required>
+                        <option value="">-- Select Location --</option>
+                    </select>
+                    <span asp-validation-for="LocationID" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <hr class="mb-4">
+
+            <h6 class="text-uppercase text-muted font-weight-bold mb-3" style="font-size: 0.8rem; letter-spacing: 1px;">
+                Procurement & Status
+            </h6>
+
+            <div class="row mb-4">
+                @* NEW: Purchase Order Link *@
+                <div class="col-md-6 mb-3">
+                    <label class="small font-weight-bold text-gray-700">Linked Purchase Order</label>
+                    <select asp-for="PO_ID" class="form-control form-control-solid custom-select" asp-items="ViewBag.PO_ID">
+                        <option value="">-- Optional: Select PO --</option>
+                    </select>
+                    <span asp-validation-for="PO_ID" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="small font-weight-bold text-gray-700">Initial Status</label>
+                    <select asp-for="Status" class="form-control form-control-solid custom-select">
+                        <option value="Available">Available</option>
+                        <option value="In Use">In Use</option>
+                        <option value="Under Maintenance">Under Maintenance</option>
+                    </select>
+                    <span asp-validation-for="Status" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <hr class="mb-4">
+
+            <h6 class="text-uppercase text-muted font-weight-bold mb-3" style="font-size: 0.8rem; letter-spacing: 1px;">
+                Financial Details
+            </h6>
+
+            <div class="row mb-4">
+                <div class="col-md-4 mb-3">
+                    <label class="small font-weight-bold text-gray-700">Purchase Date</label>
+                    <input type="date" asp-for="PurchaseDate" class="form-control form-control-solid" required />
+                    <span asp-validation-for="PurchaseDate" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="small font-weight-bold text-gray-700">Warranty Expiry</label>
+                    <input type="date" asp-for="WarrantyExpiry" class="form-control form-control-solid" />
+                    <span asp-validation-for="WarrantyExpiry" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="small font-weight-bold text-gray-700">Purchase Cost (₱) <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text bg-light border-0"><strong class="text-muted">₱</strong></span>
+                        </div>
+                        <input type="number" step="0.01" asp-for="PurchaseCost" class="form-control form-control-solid border-left-0" placeholder="0.00" required />
+                    </div>
+                    <span asp-validation-for="PurchaseCost" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+                <a asp-action="Index" class="btn btn-light shadow-sm font-weight-bold mr-2 px-4">Cancel</a>
+                <button type="submit" class="btn text-white shadow-sm font-weight-bold px-4" style="background-color: var(--brand-teal);">
+                    <i class="fas fa-save mr-2"></i> Save Record
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <style>
+        .form-control-solid {
+            background-color: #f4f6f9;
+            border: 1px solid #e3e6f0;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+            transition: all 0.2s ease-in-out;
+            color: #495057;
+        }
+
+            .form-control-solid:focus {
+                background-color: #ffffff;
+                border-color: var(--brand-teal);
+                box-shadow: 0 0 0 4px rgba(76, 159, 136, 0.15);
+                outline: none;
+            }
+
+        .custom-select {
+            height: calc(1.5em + 1.5rem + 2px);
+        }
+    </style>
+}

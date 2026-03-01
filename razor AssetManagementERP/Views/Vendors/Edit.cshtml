@@ -1,0 +1,81 @@
+@model AssetManagementERP.Models.Vendor
+
+@{
+    ViewData["Title"] = "Edit Vendor";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-2">
+    <div>
+        <h1 class="h3 mb-1 text-gray-800 font-weight-bold">Update Vendor</h1>
+        <p class="text-muted small mb-0">Modify vendor details and contact information.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary shadow-sm font-weight-bold" style="border-radius: 8px;">
+        <i class="fas fa-arrow-left fa-sm mr-2"></i> Back to List
+    </a>
+</div>
+
+<div class="card shadow-sm mb-4" style="border-radius: 12px; border: none; overflow: hidden;">
+    <div class="card-header py-3 bg-white" style="border-bottom: 2px solid var(--brand-navy);">
+        <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);">
+            <i class="fas fa-edit mr-2 text-muted"></i> Vendor Details
+        </h6>
+    </div>
+
+    <div class="card-body p-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4"></div>
+            
+            <input type="hidden" asp-for="VendorID" />
+
+            <div class="row">
+                <div class="col-md-6 pr-md-4">
+                    <h6 class="font-weight-bold text-gray-700 mb-3 border-bottom pb-2">General Information</h6>
+                    
+                    <div class="form-group mb-4">
+                        <label asp-for="VendorName" class="font-weight-bold text-gray-700">Vendor Name</label>
+                        <input asp-for="VendorName" class="form-control" placeholder="Enter vendor name" />
+                        <span asp-validation-for="VendorName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="ContactPerson" class="font-weight-bold text-gray-700">Contact Person</label>
+                        <input asp-for="ContactPerson" class="form-control" placeholder="Contact person name" />
+                        <span asp-validation-for="ContactPerson" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="Email" class="font-weight-bold text-gray-700">Email</label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="vendor@email.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6 pl-md-4">
+                    <h6 class="font-weight-bold text-gray-700 mb-3 border-bottom pb-2">Contact Details</h6>
+                    
+                    <div class="form-group mb-4">
+                        <label asp-for="PhoneNumber" class="font-weight-bold text-gray-700">Phone Number</label>
+                        <input asp-for="PhoneNumber" type="tel" class="form-control" placeholder="+63 900 000 0000" />
+                        <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="Address" class="font-weight-bold text-gray-700">Address</label>
+                        <textarea asp-for="Address" class="form-control" rows="3" placeholder="Street address and location"></textarea>
+                        <span asp-validation-for="Address" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+                <button type="submit" class="btn text-white shadow-sm font-weight-bold px-4" style="background-color: var(--brand-teal); border-radius: 8px;">
+                    <i class="fas fa-save mr-2"></i> Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

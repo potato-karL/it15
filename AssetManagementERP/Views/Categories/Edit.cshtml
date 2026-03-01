@@ -1,0 +1,50 @@
+﻿@model AssetManagementERP.Models.Category
+
+@{
+    ViewData["Title"] = "Edit Category";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-2">
+    <div>
+        <h1 class="h3 mb-1 text-gray-800 font-weight-bold">Edit Category</h1>
+        <p class="text-muted small mb-0">Update the details for this classification.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary shadow-sm font-weight-bold">
+        <i class="fas fa-arrow-left fa-sm mr-2"></i> Back to List
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card shadow-sm mb-4" style="border-radius: 12px; border: none;">
+            <div class="card-header py-3 bg-white" style="border-bottom: 2px solid var(--brand-navy);">
+                <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);">Update Information</h6>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <input type="hidden" asp-for="CategoryID" />
+
+                    <div class="form-group mb-4">
+                        <label asp-for="CategoryName" class="font-weight-bold text-gray-700">Category Name <span class="text-danger">*</span></label>
+                        <input asp-for="CategoryName" class="form-control" required />
+                        <span asp-validation-for="CategoryName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group border-top pt-3 mt-4">
+                        <button type="submit" class="btn text-white font-weight-bold px-4" style="background-color: var(--brand-navy);">
+                            <i class="fas fa-save mr-2"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

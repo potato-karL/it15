@@ -1,0 +1,88 @@
+﻿@model IEnumerable<AssetManagementERP.Models.PurchaseOrder>
+
+@{
+    ViewData["Title"] = "Purchase Orders";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-3">
+    <div>
+        <h1 class="h3 mb-0 text-gray-800 font-weight-bold">Purchase Orders</h1>
+        <p class="text-muted small mb-0">Manage supplier orders and procurement</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary rounded-pill shadow-sm px-4 py-2">
+        <i class="fas fa-plus fa-sm text-white-50 mr-2"></i> Create New PO
+    </a>
+</div>
+
+<div class="card shadow-sm mb-4" style="border-radius: 12px; border: none; overflow: hidden;">
+    <div class="card-header py-3 bg-white d-flex align-items-center justify-content-between" style="border-bottom: 2px solid var(--brand-navy);">
+        <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);">
+            <i class="fas fa-file-invoice-dollar mr-2 text-muted"></i> Order History
+        </h6>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive p-4">
+            <table class="table table-hover table-borderless w-100" id="dataTable" cellspacing="0">
+                <thead class="bg-light text-muted small text-uppercase">
+                    <tr>
+                        <th>PO #</th>
+                        <th>Vendor</th>
+                        <th>Order Date</th>
+                        <th>Total Cost</th>
+                        <th>Status</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody style="border-top: none;">
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-5">
+                                <i class="fas fa-box-open fa-3x mb-3 text-light"></i><br />
+                                No purchase orders found. Click "Create New PO" to start.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr style="border-bottom: 1px solid #edf0f5;">
+                                <td class="align-middle font-weight-bold text-gray-700">PO-@item.PO_ID.ToString("D4")</td>
+                                <td class="align-middle text-dark">
+                                    <i class="fas fa-building text-muted small mr-1"></i>
+                                    @(item.Vendor != null ? item.Vendor.VendorName : "Unknown Vendor")
+                                </td>
+                                <td class="align-middle text-muted">@item.OrderDate.ToString("MMM dd, yyyy")</td>
+                                <td class="align-middle font-weight-bold text-gray-800">₱@( (item.TotalCost ?? 0m).ToString("N2") )</td>
+                                <td class="align-middle">
+                                    @* Dynamic Badge Color based on PO Status *@
+                                    @if (item.Status == "Received" || item.Status == "Completed")
+                                    {
+                                        <span class="badge badge-success px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.8rem; background-color: #e2f5ec; color: #1e7e53;">@item.Status</span>
+                                    }
+                                    else if (item.Status == "Approved")
+                                    {
+                                        <span class="badge badge-primary px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.8rem; background-color: #e5edff; color: #2e59d9;">@item.Status</span>
+                                    }
+                                    else if (item.Status == "Cancelled")
+                                    {
+                                        <span class="badge badge-danger px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.8rem; background-color: #ffe5e5; color: #d92e2e;">@item.Status</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-warning px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.8rem; background-color: #fff4e5; color: #b7791f;">@item.Status</span>
+                                    }
+                                </td>
+                                <td class="align-middle text-center">
+                                    <a asp-action="Edit" asp-route-id="@item.PO_ID" class="btn btn-sm btn-light text-primary shadow-sm mx-1" title="Edit"><i class="far fa-edit"></i></a>
+                                    <a asp-action="Details" asp-route-id="@item.PO_ID" class="btn btn-sm btn-light text-info shadow-sm mx-1" title="View"><i class="far fa-eye"></i></a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

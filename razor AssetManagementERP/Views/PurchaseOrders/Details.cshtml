@@ -1,0 +1,101 @@
+@model AssetManagementERP.Models.PurchaseOrder
+
+@{
+    ViewData["Title"] = "Purchase Order Details";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-2">
+    <div>
+        <h1 class="h3 mb-1 text-gray-800 font-weight-bold">Purchase Order #@Model.PO_ID</h1>
+        <p class="text-muted small mb-0">Order from <strong>@Model.Vendor?.VendorName ?? "Unknown Vendor"</strong></p>
+    </div>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.PO_ID" class="btn text-white shadow-sm mr-2" style="background-color: var(--brand-teal); border-radius: 8px;">
+            <i class="fas fa-pen fa-sm mr-1"></i> Edit
+        </a>
+        <a asp-action="Index" class="btn btn-outline-secondary shadow-sm font-weight-bold" style="border-radius: 8px;">
+            <i class="fas fa-arrow-left fa-sm mr-1"></i> Back
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-4" style="border-radius: 12px; border: none; overflow: hidden;">
+            <div class="card-header py-3 bg-white" style="border-bottom: 2px solid var(--brand-navy);">
+                <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);">
+                    <i class="fas fa-receipt mr-2 text-muted"></i> Order Information
+                </h6>
+            </div>
+            <div class="card-body p-4">
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted font-weight-bold">Vendor</div>
+                    <div class="col-sm-8 text-gray-900">@(Model.Vendor?.VendorName ?? "N/A")</div>
+                </div>
+                <hr class="my-2" />
+                <div class="row mb-3 mt-3">
+                    <div class="col-sm-4 text-muted font-weight-bold">Order Date</div>
+                    <div class="col-sm-8 text-gray-900">@Model.OrderDate.ToString("MMMM dd, yyyy")</div>
+                </div>
+                <hr class="my-2" />
+                <div class="row mb-3 mt-3">
+                    <div class="col-sm-4 text-muted font-weight-bold">Total Cost</div>
+                    <div class="col-sm-8 text-gray-900">₱@(Model.TotalCost?.ToString("N2") ?? "N/A")</div>
+                </div>
+                <hr class="my-2" />
+                <div class="row mt-3">
+                    <div class="col-sm-4 text-muted font-weight-bold">Status</div>
+                    <div class="col-sm-8">
+                        @if (Model.Status == "Pending")
+                        {
+                            <span class="badge badge-warning px-3 py-2" style="border-radius: 6px;">⏳ Pending</span>
+                        }
+                        else if (Model.Status == "Received")
+                        {
+                            <span class="badge badge-success px-3 py-2" style="border-radius: 6px;">✅ Received</span>
+                        }
+                        else if (Model.Status == "Cancelled")
+                        {
+                            <span class="badge badge-danger px-3 py-2" style="border-radius: 6px;">❌ Cancelled</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-secondary px-3 py-2" style="border-radius: 6px;">@Model.Status</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm mb-4" style="border-radius: 12px; border: none; overflow: hidden;">
+            <div class="card-header py-3 bg-white" style="border-bottom: 2px solid #1cc88a;">
+                <h6 class="m-0 font-weight-bold" style="color: #1cc88a;">
+                    <i class="fas fa-box mr-2"></i> Delivery Info
+                </h6>
+            </div>
+            <div class="card-body p-4 bg-light">
+                @if (Model.ReceivedDate.HasValue)
+                {
+                    <div class="mb-4">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1" style="color: #1cc88a;">Received Date</div>
+                        <div class="h6 mb-0 text-gray-800">@Model.ReceivedDate?.ToString("MMMM dd, yyyy")</div>
+                    </div>
+                    <hr />
+                    <div>
+                        <div class="text-xs font-weight-bold text-uppercase mb-1 text-muted">Quantity Received</div>
+                        <div class="h6 mb-0 text-gray-800">@Model.ReceivedQuantity ?? 0 items</div>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-4">
+                        <i class="fas fa-clock text-muted" style="font-size: 2rem;"></i>
+                        <p class="text-muted mt-2">Awaiting delivery</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

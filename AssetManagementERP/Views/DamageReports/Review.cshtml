@@ -1,0 +1,93 @@
+﻿@model AssetManagementERP.Models.DamageReport
+
+@{
+    ViewData["Title"] = "Review Damage Report";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-3">
+    <h1 class="h3 mb-0 text-gray-800 font-weight-bold">Review Damage Report</h1>
+    <a asp-action="Index" class="btn btn-secondary rounded-pill shadow-sm px-4 py-2">
+        <i class="fas fa-arrow-left fa-sm text-white-50 mr-2"></i> Back to List
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-7 mb-4">
+        <div class="card shadow-sm mb-4" style="border-radius: 12px; border-top: 5px solid var(--brand-navy, #2e59d9);">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-file-alt mr-2"></i>Report Information</h6>
+
+                @if (Model.Severity == "High")
+                {
+                    <span class="badge badge-danger px-3 py-2 rounded-pill">High Severity</span>
+                }
+                else if (Model.Severity == "Medium")
+                {
+                    <span class="badge badge-warning px-3 py-2 rounded-pill text-dark">Medium Severity</span>
+                }
+                else
+                {
+                    <span class="badge badge-info px-3 py-2 rounded-pill">Low Severity</span>
+                }
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted font-weight-bold">Asset ID / Name:</div>
+                    <div class="col-sm-8 text-gray-900">
+                        @(Model.Asset?.AssetName ?? "Unknown Asset")
+                    </div>
+                </div>
+                <hr />
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted font-weight-bold">Reported By:</div>
+                    <div class="col-sm-8 text-gray-900">@Model.ReportedByUserID</div>
+                </div>
+                <hr />
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted font-weight-bold">Date Reported:</div>
+                    <div class="col-sm-8 text-gray-900">@Model.ReportDate.ToString("MMMM dd, yyyy - hh:mm tt")</div>
+                </div>
+                <hr />
+                <div class="row mb-3">
+                    <div class="col-sm-12 text-muted font-weight-bold mb-2">Employee's Description of Damage:</div>
+                    <div class="col-sm-12 text-gray-900">
+                        <div class="p-3 bg-light rounded border border-gray-200" style="min-height: 100px;">
+                            @Model.Description
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5 mb-4">
+        <div class="card shadow-sm h-100" style="border-radius: 12px; border-top: 5px solid #1cc88a;">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-success"><i class="fas fa-clipboard-check mr-2"></i>Manager Decision</h6>
+            </div>
+            <div class="card-body">
+                <form asp-action="ReviewReport" method="post">
+                    <input type="hidden" name="id" value="@Model.ID" />
+
+                    <div class="form-group mb-4">
+                        <label for="managerNotes" class="font-weight-bold text-gray-800">Manager Notes & Instructions</label>
+                        <textarea id="managerNotes" name="managerNotes" class="form-control" rows="5" placeholder="e.g., Sending to IT for screen replacement. Employee issued a temporary spare." required></textarea>
+                        <small class="form-text text-muted">This note will be saved to the database for auditing purposes.</small>
+                    </div>
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="submit" name="decision" value="Reject" class="btn btn-outline-danger px-4 py-2 font-weight-bold" onclick="return confirm('Are you sure you want to REJECT this report? The asset will remain active.');">
+                            <i class="fas fa-times mr-1"></i> Reject Report
+                        </button>
+
+                        <button type="submit" name="decision" value="Approve" class="btn btn-success px-4 py-2 font-weight-bold shadow-sm" onclick="return confirm('Are you sure you want to APPROVE this damage report? The asset status will be changed to Under Maintenance.');">
+                            <i class="fas fa-check mr-1"></i> Approve & Process
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

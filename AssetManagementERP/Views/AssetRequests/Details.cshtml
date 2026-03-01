@@ -1,0 +1,185 @@
+@model AssetManagementERP.Models.AssetRequest
+
+@{
+    ViewData["Title"] = "Asset Request Details";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800 font-weight-bold">Request Details</h1>
+    <a asp-action="Index" class="btn btn-secondary btn-sm">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show shadow-sm mt-3" role="alert">
+        <i class="fas fa-check-circle mr-2"></i> @TempData["SuccessMessage"]
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show shadow-sm mt-3" role="alert">
+        <i class="fas fa-times-circle mr-2"></i> @TempData["ErrorMessage"]
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+}
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-4 border-0">
+            <div class="card-header py-3 bg-primary text-white">
+                <h6 class="m-0 font-weight-bold">Request Information</h6>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h6 class="text-muted mb-1">Request ID</h6>
+                        <p class="font-weight-bold">@Model.ID</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted mb-1">Request Date</h6>
+                        <p class="font-weight-bold">@Model.RequestDate.ToString("MMM dd, yyyy hh:mm tt")</p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h6 class="text-muted mb-1">Requested By</h6>
+                        <p class="font-weight-bold">@Model.RequestedByUserID</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted mb-1">Status</h6>
+                        <p class="font-weight-bold">
+                            @if (Model.Status == "Pending")
+                            {
+                                <span class="badge badge-warning px-3 py-2">Pending</span>
+                            }
+                            else if (Model.Status == "Approved")
+                            {
+                                <span class="badge badge-success px-3 py-2">Approved</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-danger px-3 py-2">Rejected</span>
+                            }
+                        </p>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="mb-3">
+                    <h6 class="text-muted mb-1">Item Requested</h6>
+                    <p class="font-weight-bold fs-5">@Model.ItemRequested</p>
+                </div>
+
+                <div class="mb-3">
+                    <h6 class="text-muted mb-1">Justification</h6>
+                    <p>@Html.Raw(Model.Justification?.Replace(Environment.NewLine, "<br />"))</p>
+                </div>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ReviewedByUserID))
+        {
+            <div class="card shadow-sm border-0">
+                <div class="card-header py-3" style="background-color: var(--brand-teal); color: white;">
+                    <h6 class="m-0 font-weight-bold">Review Information</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h6 class="text-muted mb-1">Reviewed By</h6>
+                            <p class="font-weight-bold">@Model.ReviewedByUserID</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6 class="text-muted mb-1">Reviewer Comments</h6>
+                        <p>@Model.ReviewerComments</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header py-3 bg-secondary text-white">
+                <h6 class="m-0 font-weight-bold">Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                @if (User.IsInRole("Asset Manager") || User.IsInRole("System Admin") || User.IsInRole("Department Head"))
+                {
+                    @if (Model.Status == "Pending")
+                    {
+                        <p class="text-muted small mb-3">Approve or Reject this request</p>
+
+                        <form asp-action="ReviewRequest" method="post" class="mb-2">
+                            <input type="hidden" name="id" value="@Model.ID" />
+                            <input type="hidden" name="newStatus" value="Approved" />
+                            <button type="submit" class="btn btn-success btn-block mb-2">
+                                <i class="fas fa-check-circle"></i> Approve Request
+                            </button>
+                        </form>
+
+                        <form asp-action="ReviewRequest" method="post">
+                            <input type="hidden" name="id" value="@Model.ID" />
+                            <input type="hidden" name="newStatus" value="Rejected" />
+                            <button type="submit" class="btn btn-danger btn-block">
+                                <i class="fas fa-times-circle"></i> Reject Request
+                            </button>
+                        </form>
+                    }
+                    else if (Model.Status == "Approved")
+                    {
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i>
+                            <strong>Approved</strong>
+                            <p class="mb-0 small mt-2">This request has been approved. Procurement team will create a Purchase Order.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-danger">
+                            <i class="fas fa-times-circle"></i>
+                            <strong>Rejected</strong>
+                            <p class="mb-0 small mt-2">This request has been rejected and will not proceed to procurement.</p>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-info small">
+                        <i class="fas fa-info-circle"></i> You don't have permission to review requests.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-sm-flex align-items-center justify-content-between mt-4">
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-warning btn-sm">
+            <i class="fas fa-edit"></i> Edit Request
+        </a>
+    </div>
+    <div>
+        <a asp-action="DownloadAttachment" asp-route-id="@Model.ID" class="btn btn-info btn-sm">
+            <i class="fas fa-download"></i> Download Attachment
+        </a>
+    </div>
+    <div>
+        <a asp-action="Details" asp-route-id="@Model.ID" class="btn btn-sm btn-outline-secondary shadow-sm" data-toggle="tooltip" title="View Details">
+            <i class="fas fa-eye"></i>
+        </a>
+    </div>
+</div>

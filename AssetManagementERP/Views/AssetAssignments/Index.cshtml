@@ -1,0 +1,85 @@
+﻿@model IEnumerable<AssetManagementERP.Models.AssetAssignment>
+
+@{
+    ViewData["Title"] = "Asset Issuance";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-2">
+    <h1 class="h3 mb-0 text-gray-800 font-weight-bold">@ViewData["Title"]</h1>
+
+    <div>
+        @* <a asp-action="ArchivedList" class="btn btn-outline-secondary shadow-sm mr-2" style="border-radius: 8px;">
+            <i class="fas fa-history mr-1"></i> View History
+        </a> *@
+        <a asp-action="Create" class="btn text-white shadow-sm" style="background-color: var(--brand-navy); border-radius: 8px;">
+            <i class="fas fa-hand-holding fa-sm text-white-50 mr-2"></i> Issue New Asset
+        </a>
+    </div>
+</div>
+
+<div class="card card-custom mb-4">
+    <div class="card-header py-3 bg-white border-bottom">
+        <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);">Current Custodians</h6>
+    </div>
+
+    <div class="card-body p-0">
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive p-4">
+                <table class="table table-bordered table-hover w-100" id="dataTable" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Asset Tag</th>
+                            <th>Item Name</th>
+                            <th>Assigned To</th>
+                            <th>Date Issued</th>
+                            <th class="text-center" style="width: 150px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="align-middle font-weight-bold text-gray-700">
+                                    @(item.Asset?.AssetTag ?? "N/A")
+                                </td>
+                                <td class="align-middle">
+                                    @(item.Asset?.AssetName ?? "Unknown Asset")
+                                </td>
+                                <td class="align-middle">
+                                    <i class="fas fa-user-circle text-gray-400 mr-1"></i>
+                                    @(item.Emp?.LastName ?? "Unknown"), @(item.Emp?.FirstName ?? "")
+                                </td>
+                                <td class="align-middle">
+                                    @(item.AssignedDate?.ToString("MMM dd, yyyy") ?? "-")
+                                </td>
+
+                                <td class="text-center align-middle">
+                                    <a asp-action="Edit" asp-route-id="@item.AssignmentID" class="text-secondary mx-2" title="Edit">
+                                        <i class="fas fa-pen"></i>
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@item.AssignmentID" class="text-secondary mx-2" title="Details">
+                                        <i class="fas fa-info-circle"></i>
+                                    </a>
+
+                                    <form asp-action="Archive" asp-route-id="@item.AssignmentID" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to revoke this asset and mark it as returned?');">
+                                        <button type="submit" class="btn btn-link text-secondary p-0 border-0 align-baseline mx-2" title="Revoke/Return">
+                                            <i class="fas fa-undo"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5 text-muted">
+                <i class="fas fa-hand-holding fa-3x mb-3 text-gray-300"></i>
+                <p class="mb-0">No assets are currently issued. Click "Issue New Asset" to assign one.</p>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,446 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject UserManager<IdentityUser> UserManager
+@inject SignInManager<IdentityUser> SignInManager
+
+@{
+    string displayName = "User";
+    string roleName = "No Role Assigned";
+    string initials = "U";
+
+    if (User.Identity?.IsAuthenticated == true)
+    {
+        var currentUser = await UserManager.GetUserAsync(User);
+        if (currentUser != null)
+        {
+            // 1. Format the name from the email (e.g., "admin@erp.com" becomes "Admin")
+            string email = currentUser.Email ?? "";
+            if (email.Contains("@"))
+            {
+                displayName = email.Split('@')[0];
+                displayName = char.ToUpper(displayName[0]) + displayName.Substring(1);
+            }
+
+            // 2. Fetch their actual Role based on the diagram!
+            var roles = await UserManager.GetRolesAsync(currentUser);
+            roleName = roles.FirstOrDefault() ?? "Employee";
+
+            // 3. Generate the 2-letter Avatar Initials
+            initials = displayName.Length >= 2
+                ? displayName.Substring(0, 2).ToUpper()
+                : displayName.ToUpper();
+        }
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Enterprise Assets</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="~/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link href="~/css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="~/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-navy: #1F3A5F;
+            --brand-teal: #4C9F88;
+            --brand-light: #f8f9fc;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif !important;
+            color: #444;
+            background-color: #f4f6f9; /* Softer background for the main content area */
+        }
+
+        /* --- SIDEBAR STYLING --- */
+        .bg-gradient-primary {
+            /* Deep, rich solid color instead of the default gradient */
+            background: var(--brand-navy) !important;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.1); /* Adds depth between sidebar and content */
+            z-index: 100;
+        }
+
+        /* The Brand Logo Area */
+        .sidebar-brand {
+            padding: 1.5rem 1rem !important;
+            height: auto !important;
+        }
+
+        .sidebar-brand-text {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            font-size: 1.1rem;
+        }
+
+        /* Brand Accent Color */
+        .text-teal-accent {
+            color: var(--brand-teal);
+        }
+
+        /* SIDEBAR ACTIVE INDICATOR */
+        .nav-item.active .nav-link {
+            font-weight: 600;
+            color: #fff !important;
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 4px solid var(--brand-teal);
+        }
+
+        .nav-item .nav-link {
+            transition: all 0.2s ease;
+        }
+
+            .nav-item .nav-link:hover {
+                background: rgba(255, 255, 255, 0.05);
+            }
+
+        /* BARE ICON ACTIONS */
+        .action-icon {
+            color: #858796; /* Standard gray when resting */
+            font-size: 1.25rem !important; /* Forces all icons to be exactly the same size */
+            margin: 0 6px; /* Spacing between icons */
+            transition: color 0.2s ease-in-out;
+            background: transparent;
+            border: none;
+            text-decoration: none;
+        }
+
+            .action-icon:hover {
+                color: var(--brand-navy) !important; /* Turns your Navy Blue on hover */
+                text-decoration: none;
+            }
+
+        /* --- TOPBAR STYLING --- */
+        .topbar {
+            height: 4.5rem;
+            border-bottom: 1px solid #eaecf4;
+        }
+
+        /* TABLE STYLING */
+        table.dataTable thead th {
+            background-color: var(--brand-navy);
+            color: white;
+            font-weight: 500;
+            border: none;
+        }
+
+        .card-header {
+            background-color: white;
+            border-bottom: 2px solid var(--brand-navy);
+        }
+
+        .text-brand {
+            color: var(--brand-navy) !important;
+        }
+    </style>
+</head>
+<body id="page-top">
+
+    <div id="wrapper">
+
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" asp-controller="Home" asp-action="Index">
+                <div class="sidebar-brand-icon">
+                    <img src="~/img/logo2r.png" style="width: 45px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));">
+                </div>
+                <div class="sidebar-brand-text mx-3 text-left" style="line-height: 1.2;">
+                    Asset<span class="text-teal-accent">ERP</span><br>
+                    <small style="font-size: 0.65rem; font-weight: 400; color: #a5b0c0; letter-spacing: 0;">Enterprise Edition</small>
+                </div>
+            </a>
+
+            <hr class="sidebar-divider my-0 mt-2">
+
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <li class="nav-item" id="nav-home">
+                    <a class="nav-link" asp-controller="Home" asp-action="Index">
+                        <i class="fas fa-fw fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                @if (User.IsInRole("SuperAdmin") || User.IsInRole("Asset Manager") || User.IsInRole("System Admin"))
+                {
+                    <hr class="sidebar-divider">
+                    <div class="sidebar-heading">Asset Registry</div>
+                    <li class="nav-item" id="nav-assets">
+                        <a class="nav-link" asp-controller="Assets" asp-action="Index">
+                            <i class="fas fa-fw fa-laptop"></i>
+                            <span>All Assets</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="nav-categories">
+                        <a class="nav-link" asp-controller="Categories" asp-action="Index">
+                            <i class="fas fa-fw fa-tags"></i>
+                            <span>Categories & Types</span>
+                        </a>
+                    </li>
+
+                    <hr class="sidebar-divider">
+                    <div class="sidebar-heading">Operations & Lifecycle</div>
+                    <li class="nav-item" id="nav-assignments">
+                        <a class="nav-link" asp-controller="AssetAssignments" asp-action="Index">
+                            <i class="fas fa-fw fa-handshake"></i>
+                            <span>Check-out / Assign</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="nav-maintenance">
+                        <a class="nav-link" asp-controller="Maintenance" asp-action="Index">
+                            <i class="fas fa-fw fa-tools"></i>
+                            <span>Maintenance & Repairs</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="nav-disposals">
+                        <a class="nav-link" asp-controller="Disposals" asp-action="Index">
+                            <i class="fas fa-fw fa-trash-alt"></i>
+                            <span>Disposals & Write-offs</span>
+                        </a>
+                    </li>
+                }
+                @if (User.IsInRole("SuperAdmin") || User.IsInRole("System Admin"))
+                {
+                    <hr class="sidebar-divider">
+
+                    <div class="sidebar-heading text-uppercase text-muted text-xs font-weight-bold mb-2 pl-3">
+                        Master Data
+                    </div>
+
+                    <li class="nav-item">
+                        <a class="nav-link py-2" asp-controller="Departments" asp-action="Index">
+                            <i class="fas fa-fw fa-building"></i>
+                            <span>Departments</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link py-2" asp-controller="Locations" asp-action="Index">
+                            <i class="fas fa-fw fa-map-marker-alt"></i>
+                            <span>Locations</span>
+                        </a>
+                    </li>
+                }
+
+                @if (User.IsInRole("SuperAdmin") || User.IsInRole("Procurement Officer") || User.IsInRole("System Admin"))
+                {
+                    <hr class="sidebar-divider">
+                    <div class="sidebar-heading">Procurement</div>
+                    <li class="nav-item" id="nav-purchaseorders">
+                        <a class="nav-link" asp-controller="PurchaseOrders" asp-action="Index">
+                            <i class="fas fa-fw fa-file-invoice-dollar"></i>
+                            <span>Purchase Orders</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="nav-vendors">
+                        <a class="nav-link" asp-controller="Vendors" asp-action="Index">
+                            <i class="fas fa-fw fa-store"></i>
+                            <span>Vendors & Suppliers</span>
+                        </a>
+                    </li>
+                }
+
+                @if (User.IsInRole("SuperAdmin") || User.IsInRole("System Admin") || User.IsInRole("Asset Manager") || User.IsInRole("Department Head"))
+                {
+                    <hr class="sidebar-divider">
+                    <div class="sidebar-heading">Reporting</div>
+                    <li class="nav-item" id="nav-reports">
+                        <a class="nav-link" asp-controller="Reports" asp-action="Index">
+                            <i class="fas fa-fw fa-chart-line"></i>
+                            <span>Depreciation Reports</span>
+                        </a>
+                    </li>
+                }
+
+                @if (User.IsInRole("SuperAdmin") || User.IsInRole("System Admin"))
+                {
+                    <hr class="sidebar-divider">
+                    <div class="sidebar-heading">System Administration</div>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Archive" asp-action="Index">
+                            <i class="fas fa-archive mr-1"></i>
+                            <span>Master Archive</span>
+                        </a>
+                    </li>
+                    
+                    @* <li class="nav-item" id="nav-locations">
+                        <a class="nav-link" asp-controller="Locations" asp-action="Index">
+                            <i class="fas fa-fw fa-map-marker-alt"></i>
+                            <span>Locations</span>
+                        </a>
+                    </li> *@
+                    <li class="nav-item" id="nav-employees">
+                        <a class="nav-link" asp-controller="Employees" asp-action="Index">
+                            <i class="fas fa-fw fa-users"></i>
+                            <span>Employee Directory</span>
+                        </a>
+                    </li>
+                    <!-- Add this to your navigation menu -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown" role="button" data-bs-toggle="dropdown">
+                            ⚙️ Admin
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="settingsDropdown">
+                            <li><a class="dropdown-item" asp-controller="Settings" asp-action="Index">Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="EmailNotification" asp-action="SendWelcomeEmails">
+                                    📧 Send Welcome Emails
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="EmailNotification" asp-action="SendByRole">
+                                    📧 Send Email by Role
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    @* <li class="nav-item" id="nav-settings">
+                        <a class="nav-link" asp-controller="Settings" asp-action="Index">
+                            <i class="fas fa-fw fa-cogs"></i>
+                            <span>System Settings</span>
+                        </a>
+                    </li> *@
+
+                }
+                <hr class="sidebar-divider">
+
+                <div class="sidebar-heading">
+                    Employee Self-Service
+                </div>
+
+                <li class="nav-item">
+                    <a class="nav-link" asp-area="" asp-controller="AssetRequests" asp-action="Index">
+                        <i class="fas fa-fw fa-clipboard-list"></i> <span>Asset Requests</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" asp-area="" asp-controller="DamageReports" asp-action="Index">
+                        <i class="fas fa-fw fa-exclamation-triangle"></i>
+                        <span>Report Damage</span>
+                    </a>
+                </li>
+            }
+
+            <div class="text-center d-none d-md-inline mt-4 mb-4">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+        </ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow-sm">
+
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars" style="color: var(--brand-navy);"></i>
+                    </button>
+
+                    <div class="d-none d-sm-inline-block ml-3 text-muted small font-weight-500">
+                        <i class="far fa-calendar-alt mr-1 text-teal-accent"></i> @DateTime.Now.ToString("dddd, MMMM dd, yyyy")
+                    </div>
+
+                    <ul class="navbar-nav ml-auto">
+
+                        <li class="nav-item dropdown no-arrow mx-1">
+                            <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button" data-toggle="dropdown">
+                                <i class="fas fa-bell fa-fw" style="color: #b7b9cc;"></i>
+                                <span class="badge badge-danger badge-counter">3+</span>
+                            </a>
+                        </li>
+
+                        <div class="topbar-divider d-none d-sm-block"></div>
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button"
+                               data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+
+                                <div class="text-right mr-3 d-none d-lg-block">
+                                    <div class="font-weight-bold text-gray-800" style="font-size: 0.95rem; line-height: 1.2;">
+                                        @displayName
+                                    </div>
+                                    <div class="text-gray-500" style="font-size: 0.75rem; font-weight: 500;">
+                                        @roleName
+                                    </div>
+                                </div>
+
+                                <div class="rounded-circle d-flex align-items-center justify-content-center shadow-sm"
+                                     style="width: 40px; height: 40px; background-color: #1F3A5F; color: white; font-weight: 600; font-size: 1.1rem;">
+                                    @initials
+                                </div>
+                            </a>
+
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                 aria-labelledby="userDropdown">
+
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Profile Settings
+                                </a>
+                                <div class="dropdown-divider"></div>
+
+                                <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post">
+                                    <button type="submit" class="dropdown-item" style="cursor: pointer;">
+                                        <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                        Logout
+                                    </button>
+                                </form>
+                            </div>
+                        </li>
+
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+                    @RenderBody()
+                </div>
+
+            </div>
+
+            <footer class="sticky-footer bg-white mt-5 border-top">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto text-muted">
+                        <span>Copyright &copy; Enterprise Asset Management 2026</span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="~/vendor/jquery/jquery.min.js"></script>
+    <script src="~/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="~/js/sb-admin-2.min.js"></script>
+    <script src="~/vendor/datatables/jquery.dataTables.min.js"></script>
+    <script src="~/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            // Initialize Table and Tooltips
+            $('#dataTable').DataTable();
+            $('[data-toggle="tooltip"]').tooltip();
+
+            // Smart Sidebar Highlight Logic
+            var currentPath = window.location.pathname.toLowerCase();
+
+            // Default to Home if at the root URL
+            if (currentPath === "/" || currentPath === "") {
+                $("#nav-home").addClass("active");
+            } else {
+                // Check each link in the sidebar to see if its href matches the current URL
+                $(".nav-item").each(function() {
+                    var linkPath = $(this).find("a.nav-link").attr("href");
+                    if (linkPath && currentPath.includes(linkPath.toLowerCase())) {
+                        $(this).addClass("active");
+                    }
+                });
+            }
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

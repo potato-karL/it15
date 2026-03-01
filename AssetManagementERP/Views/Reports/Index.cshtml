@@ -1,0 +1,66 @@
+﻿@model IEnumerable<dynamic>
+@{
+    ViewData["Title"] = "Depreciation Reports";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-2">
+    <div>
+        <h1 class="h3 mb-0 text-gray-800 font-weight-bold">Depreciation Reports</h1>
+        <p class="text-muted small mb-0">View financial depreciation logs for accounting compliance.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary shadow-sm" style="background-color: var(--brand-navy); border: none;">
+        <i class="fas fa-file-invoice-dollar fa-sm text-white-50 mr-2"></i> Generate Report
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold" style="color: var(--brand-navy);">Report History</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Report Title</th>
+                        <th>Date Run</th>
+                        <th>Total Assets</th>
+                        <th>Total Depreciated</th>
+                        <th>Status</th>
+                        <th style="width: 150px; text-align: center;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="font-weight-bold align-middle">@item.ReportTitle</td>
+                                <td class="align-middle text-muted small">@item.DateRun?.ToString("MMM dd, yyyy")</td>
+                                <td class="align-middle">@item.TotalAssets</td>
+                                <td class="align-middle font-weight-bold text-danger">-@item.TotalDepreciated?.ToString("C2")</td>
+                                <td class="align-middle">
+                                    <span class="badge badge-success px-2 py-1">Finalized</span>
+                                </td>
+                                <td class="text-center align-middle">
+                                    <a href="#" class="action-icon" data-toggle="tooltip" title="Download PDF"><i class="fas fa-file-pdf text-danger"></i></a>
+                                    <a href="#" class="action-icon" data-toggle="tooltip" title="Download Excel"><i class="fas fa-file-excel text-success"></i></a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-5">
+                                <i class="fas fa-chart-line fa-3x mb-3 text-gray-300 d-block"></i>
+                                <p>No reports generated yet. Click "Generate Report" to create one.</p>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
